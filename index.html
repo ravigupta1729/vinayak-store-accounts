@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ne" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="विनायक स्टोर — वस्त्र भण्डार हिसाब किताब पोर्टल (Vinayak Store — Bilingual Shop Accounts)">
+  <meta name="theme-color" content="#6b0f1a">
+  <title>विनायक स्टोर — वस्त्र भण्डार (Vinayak Store)</title>
+  <script>
+    (function(){try{if(localStorage.getItem("vinayak_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
+  </script>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238c1425'/%3E%3Cstop offset='100%25' stop-color='%234a0811'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23fbbf24' stroke-width='2.5'/%3E%3Cpath d='M32 14c-6 0-11 4.5-11 10.5 0 4.5 2.5 8 6.5 9.5-.5 4-3 6-6.5 6.5 2.5 3.5 7 4.5 11.5 2.5 4.2-1.8 6.5-5.8 6-10.5 2.8-1.8 4.5-4.8 4.5-8C43 18.5 38 14 32 14z' fill='%23fde047'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#daily-ledger-grid">हिसाब खातामा जानुहोस् (Skip to ledgers)</a>
+
+  <!-- Playful Auspicious Mushak (Happy Mice) & Modak/Laddu Ambient Layer (Non-interactive) -->
+  <div class="ganesh-ambient-layer" aria-hidden="true">
+    <!-- Reusable SVG Symbols for Happy Mushak, Modak & Motichoor Laddu -->
+    <svg class="svg-defs" width="0" height="0" focusable="false">
+      <defs>
+        <!-- Realistic Fur & Sweet Gradients -->
+        <radialGradient id="mouseFur" cx="42%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#d6b89c"/>
+          <stop offset="55%" stop-color="#a68160"/>
+          <stop offset="100%" stop-color="#6b4f38"/>
+        </radialGradient>
+        <radialGradient id="mouseHead" cx="45%" cy="35%" r="60%">
+          <stop offset="0%" stop-color="#e3c8ae"/>
+          <stop offset="60%" stop-color="#b58d6b"/>
+          <stop offset="100%" stop-color="#7c5c42"/>
+        </radialGradient>
+        <radialGradient id="ladduGrad" cx="38%" cy="32%" r="65%">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="48%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#c2410c"/>
+        </radialGradient>
+        <radialGradient id="modakGrad" cx="42%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#fef9c3"/>
+          <stop offset="55%" stop-color="#fbbf24"/>
+          <stop offset="100%" stop-color="#b45309"/>
+        </radialGradient>
+
+        <!-- Realistic Cute Happy Mouse (Faces RIGHT, nose at x=54, y=22) -->
+        <g id="happy-mushak">
+          <!-- Ground contact shadow -->
+          <ellipse cx="27" cy="34" rx="17" ry="3" fill="#451a03" opacity="0.18"/>
+          <!-- Realistic tapering curved pink tail -->
+          <path d="M12 25 C5 25, 2 18, 6 14 C9 11, 11 14, 8 16.5" fill="none" stroke="#e8a0a8" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M12 25 C5 25, 2 18, 6 14" fill="none" stroke="#be6a76" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
+          <!-- Back hind leg & paw -->
+          <ellipse cx="18" cy="31.5" rx="4.2" ry="2.2" fill="#e8a0a8" stroke="#8a5a44" stroke-width="0.8"/>
+          <!-- Realistic plump teardrop mouse body -->
+          <path d="M11 25 C11 16, 22 13, 33 17 C38 19, 39 27, 34 30 C27 33, 12 32, 11 25 Z" fill="url(#mouseFur)" stroke="#5c402c" stroke-width="1.1"/>
+          <!-- Soft warm belly highlight -->
+          <ellipse cx="25" cy="28.5" rx="9" ry="3.5" fill="#f5e6d3" opacity="0.72"/>
+          <!-- Back rounded ear -->
+          <ellipse cx="33" cy="14" rx="4.6" ry="5.2" transform="rotate(-14 33 14)" fill="#9c7758" stroke="#5c402c" stroke-width="1"/>
+          <ellipse cx="33.5" cy="14.3" rx="2.7" ry="3.2" transform="rotate(-14 33.5 14.3)" fill="#f4a8b4"/>
+          <!-- Realistic tapered mouse head & snout -->
+          <path d="M31 19 C34 14, 44 15, 52 21.5 C53.5 22.5, 53 24.5, 50.5 25.5 C44 28, 35 28, 32 25 Z" fill="url(#mouseHead)" stroke="#5c402c" stroke-width="1.1"/>
+          <!-- Front rounded ear -->
+          <ellipse cx="37" cy="13.5" rx="4.8" ry="5.5" transform="rotate(-8 37 13.5)" fill="#b58d6b" stroke="#5c402c" stroke-width="1"/>
+          <ellipse cx="37.4" cy="13.9" rx="2.9" ry="3.5" transform="rotate(-8 37.4 13.9)" fill="#f9bcc6"/>
+          <!-- Glossy happy eye with bright sparkle catchlight -->
+          <circle cx="43.5" cy="20.2" r="2.2" fill="#1c110a"/>
+          <circle cx="44.2" cy="19.5" r="0.85" fill="#ffffff"/>
+          <!-- Warm rosy happy cheek & cheerful smile -->
+          <ellipse cx="44.2" cy="23.2" rx="2.2" ry="1.3" fill="#fb7185" opacity="0.5"/>
+          <path d="M45.5 24.5 Q47.8 25.8 49.5 24.2" fill="none" stroke="#5c402c" stroke-width="1.1" stroke-linecap="round"/>
+          <!-- Tiny pink nose -->
+          <circle cx="52.6" cy="22.3" r="1.9" fill="#e11d48"/>
+          <circle cx="53.1" cy="21.8" r="0.6" fill="#ffe4e6"/>
+          <!-- Delicate realistic whiskers -->
+          <path d="M49 23 L56 20.5 M49 24 L56.5 23.8 M48.5 25 L55.5 26.8" stroke="#5c402c" stroke-width="0.7" opacity="0.75" stroke-linecap="round"/>
+          <!-- Front little pink paws -->
+          <ellipse cx="35.5" cy="31" rx="3.4" ry="1.8" fill="#e8a0a8" stroke="#8a5a44" stroke-width="0.8"/>
+          <ellipse cx="40.5" cy="30.2" rx="2.8" ry="1.6" fill="#f4b6be" stroke="#8a5a44" stroke-width="0.7"/>
+        </g>
+
+        <!-- Realistic Kesar Modak -->
+        <g id="sacred-modak">
+          <ellipse cx="20" cy="35.5" rx="12" ry="2.8" fill="#451a03" opacity="0.24"/>
+          <path d="M20 4 C24 11, 33 17, 32 26 C31 32, 26 35, 20 35 C14 35, 9 32, 8 26 C7 17, 16 11, 20 4 Z" fill="url(#modakGrad)" stroke="#92400e" stroke-width="1.3"/>
+          <path d="M20 6 C22 14, 24 23, 20 34" fill="none" stroke="#b45309" stroke-width="1.1" opacity="0.65"/>
+          <path d="M20 6 C15 14, 13 23, 15 33" fill="none" stroke="#b45309" stroke-width="1.1" opacity="0.65"/>
+          <path d="M20 6 C25 14, 27 23, 25 33" fill="none" stroke="#b45309" stroke-width="1.1" opacity="0.65"/>
+          <path d="M14 18 Q16 14 19 11" fill="none" stroke="#fffbeb" stroke-width="1.5" opacity="0.55" stroke-linecap="round"/>
+          <circle cx="20" cy="5.5" r="2" fill="#dc2626"/>
+        </g>
+
+        <!-- Realistic Motichoor Laddu with Boondi Pearls & Pistachio -->
+        <g id="festive-laddu">
+          <ellipse cx="18" cy="33" rx="12" ry="2.8" fill="#451a03" opacity="0.25"/>
+          <circle cx="18" cy="18" r="13.5" fill="url(#ladduGrad)" stroke="#9a3412" stroke-width="1.2"/>
+          <!-- Individual textured boondi pearls -->
+          <circle cx="12" cy="12" r="2.6" fill="#fde047" opacity="0.9"/>
+          <circle cx="17.5" cy="9.5" r="2.4" fill="#fb923c"/>
+          <circle cx="23.5" cy="12" r="2.5" fill="#fde047" opacity="0.88"/>
+          <circle cx="9.5" cy="17.5" r="2.5" fill="#f97316"/>
+          <circle cx="14.5" cy="16.5" r="2.6" fill="#fef08a"/>
+          <circle cx="20.5" cy="16.5" r="2.5" fill="#fb923c"/>
+          <circle cx="26.2" cy="17.5" r="2.4" fill="#f59e0b"/>
+          <circle cx="11.5" cy="23" r="2.4" fill="#fde047" opacity="0.85"/>
+          <circle cx="17" cy="22.5" r="2.7" fill="#fb923c"/>
+          <circle cx="22.8" cy="23.2" r="2.5" fill="#f97316"/>
+          <circle cx="18" cy="27.2" r="2.3" fill="#ea580c"/>
+          <!-- Green pistachio slivers & red kesar strand on top -->
+          <ellipse cx="16.5" cy="11.5" rx="3" ry="1.3" fill="#15803d" transform="rotate(-22 16.5 11.5)"/>
+          <ellipse cx="21.5" cy="13.2" rx="2.4" ry="1.1" fill="#16a34a" transform="rotate(24 21.5 13.2)"/>
+          <path d="M15.5 15.5 Q18.5 14 21.5 15.8" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+      </defs>
+    </svg>
+
+    <!-- Dynamic Random Mushak & Laddu Blessing Stage (driven by app.js) -->
+    <div id="mushak-stage" class="mushak-stage"></div>
+  </div>
+
+  <!-- Sleek Glassmorphic Sticky Top Bar: Live Nepal Standard Time (NPT) & Language -->
+  <nav class="top-bar" aria-label="नेपाल समय र भाषा (Nepal Time & Language)">
+    <div class="toran-border" aria-hidden="true"></div>
+    <div class="container top-bar-inner">
+      <div class="live-npt" aria-live="polite">
+        <span class="live-dot" aria-hidden="true"></span>
+        <strong id="bs-date-display" class="bs-date">...</strong>
+        <span class="time-sep" aria-hidden="true">•</span>
+        <span id="npt-time-display" class="npt-time">--:--</span>
+        <span id="ad-date-display" class="ad-date"></span>
+      </div>
+
+      <div class="top-bar-controls">
+        <div class="theme-toggle" role="group" aria-label="दिन / रात थिम (Day / Night Theme)">
+          <button type="button" class="theme-btn is-active" data-theme-set="light" aria-pressed="true" title="दिन थिम (Day Mode)">
+            <span class="theme-icon" aria-hidden="true">☀️</span>
+            <span class="theme-label" id="theme-label-day">दिन</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="रात थिम (Night Mode)">
+            <span class="theme-icon" aria-hidden="true">🌙</span>
+            <span class="theme-label" id="theme-label-night">रात</span>
+          </button>
+        </div>
+
+        <div class="lang-toggle" role="group" aria-label="भाषा (Language)">
+          <button type="button" class="lang-btn is-active" data-lang="both" aria-pressed="true">दुवै</button>
+          <button type="button" class="lang-btn" data-lang="ne" aria-pressed="false">नेपाली</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Royal Banarasi Silk & Temple-Arch Hero Sanctuary -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="hero-card">
+        <!-- Decorative Sacred Filigree & Ambient Sparkles -->
+        <div class="hero-frame" aria-hidden="true"></div>
+        <div class="hero-mandala-bg" aria-hidden="true"></div>
+        <div class="hero-sparkles" aria-hidden="true">
+          <span class="sparkle s1"></span>
+          <span class="sparkle s2"></span>
+          <span class="sparkle s3"></span>
+          <span class="sparkle s4"></span>
+        </div>
+
+        <!-- Top Row: Auspicious Mantra with Animated Glowing Brass Diya | Greeting Right -->
+        <div class="hero-top-tag">
+          <span class="auspicious-mark">
+            <span class="lit-diya" aria-hidden="true">
+              <span class="diya-aura"></span>
+              <svg viewBox="0 0 36 36" width="28" height="28" focusable="false">
+                <defs>
+                  <linearGradient id="flameOut" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="55%" stop-color="#f97316"/>
+                    <stop offset="100%" stop-color="#dc2626"/>
+                  </linearGradient>
+                  <linearGradient id="brassBowl" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="55%" stop-color="#d97706"/>
+                    <stop offset="100%" stop-color="#92400e"/>
+                  </linearGradient>
+                </defs>
+                <g class="diya-flame">
+                  <path d="M18 3 C22 9, 23 14.5, 18 19 C13 14.5, 14 9, 18 3 Z" fill="url(#flameOut)"/>
+                  <path d="M18 8.5 C20.2 12, 20.4 15.2, 18 17.8 C15.6 15.2, 15.8 12, 18 8.5 Z" fill="#fffbeb"/>
+                </g>
+                <path d="M6 21 C8 29, 28 29, 30 21 Q18 24.5 6 21 Z" fill="url(#brassBowl)" stroke="#fef08a" stroke-width="0.9"/>
+                <ellipse cx="18" cy="21.5" rx="11.5" ry="2.2" fill="#b45309"/>
+                <rect x="13" y="28" width="10" height="2.4" rx="1.2" fill="#f59e0b"/>
+              </svg>
+            </span>
+            ॥ श्री गणेशाय नमः ॥
+          </span>
+          <!-- Traditional Nepali / Bihari Sindoor-Gold Shubh Labh Plaque -->
+          <div id="shubh-labh-pill" class="shubh-labh-plaque" aria-label="शुभ लाभ (Shubh Labh)">
+            <span class="sl-bars" aria-hidden="true">॥</span>
+            <span class="sl-word">शुभ</span>
+            <svg class="swastik-icon" viewBox="0 0 36 36" width="26" height="26" aria-hidden="true" focusable="false">
+              <!-- Subtle matching halo behind Swastika -->
+              <circle cx="18" cy="18" r="16" fill="rgba(58, 5, 14, 0.38)" stroke="#fde68a" stroke-width="1.2" stroke-opacity="0.72"/>
+              <circle cx="18" cy="18" r="13.2" fill="none" stroke="#fbbf24" stroke-width="0.65" stroke-dasharray="2 2" opacity="0.6"/>
+              <!-- Traditional curved-tip Hindu Swastika -->
+              <path d="M18 7 V29 M7 18 H29" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M18 7 H25 Q27.5 7 28 9.2" fill="none" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M29 18 V25 Q29 27.5 26.8 28" fill="none" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M18 29 H11 Q8.5 29 8 26.8" fill="none" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M7 18 V11 Q7 8.5 9.2 8" fill="none" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- 4 Sacred Bindus (Dots) -->
+              <circle cx="13" cy="13" r="1.5" fill="#fde047"/>
+              <circle cx="23" cy="13" r="1.5" fill="#fde047"/>
+              <circle cx="13" cy="23" r="1.5" fill="#fde047"/>
+              <circle cx="23" cy="23" r="1.5" fill="#fde047"/>
+            </svg>
+            <span class="sl-word">लाभ</span>
+            <span class="sl-bars" aria-hidden="true">॥</span>
+          </div>
+        </div>
+
+        <!-- Hero Centerpiece: Radiant Lord Ganesha Medallion + Embossed Gold Title -->
+        <div class="hero-body">
+          <div class="ganesh-stage" aria-label="श्री गणेश लोगो (Lord Ganesha Logo)">
+            <div class="ganesh-halo-ring" aria-hidden="true"></div>
+            <svg class="ganesh-svg" viewBox="0 0 120 120" width="106" height="106" role="img" aria-label="श्री विनायक गणेश">
+              <defs>
+                <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fef08a" stop-opacity="0.45"/>
+                  <stop offset="68%" stop-color="#f59e0b" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="goldSilk" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fffbeb"/>
+                  <stop offset="40%" stop-color="#fde047"/>
+                  <stop offset="78%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+                <radialGradient id="crimsonCore" cx="50%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#9f1239"/>
+                  <stop offset="70%" stop-color="#5c0a18"/>
+                  <stop offset="100%" stop-color="#35040c"/>
+                </radialGradient>
+              </defs>
+
+              <circle cx="60" cy="60" r="58" fill="url(#haloGrad)"/>
+              <circle cx="60" cy="60" r="50" fill="url(#crimsonCore)" stroke="url(#goldSilk)" stroke-width="3.2"/>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#fde047" stroke-width="1.2" stroke-dasharray="3.5 3.5" opacity="0.8"/>
+
+              <!-- Sacred Mukut (Crown) -->
+              <path d="M47 33 L60 18 L73 33 Z" fill="url(#goldSilk)"/>
+              <path d="M53 33 L60 22.5 L67 33 Z" fill="#fffbeb" opacity="0.65"/>
+              <circle cx="60" cy="16.5" r="3" fill="#fef08a"/>
+              <path d="M44 35 Q60 29.5 76 35" fill="none" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+
+              <!-- Graceful Ears -->
+              <path d="M42 40 C27 38, 21 50, 29 61 C33 67, 40 65, 42 58" fill="none" stroke="url(#goldSilk)" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M78 40 C93 38, 99 50, 91 61 C87 67, 80 65, 78 58" fill="none" stroke="url(#goldSilk)" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M39 45 C31 45, 29 53, 33 58" fill="none" stroke="#fef9c3" stroke-width="1.5" opacity="0.75" stroke-linecap="round"/>
+              <path d="M81 45 C89 45, 91 53, 87 58" fill="none" stroke="#fef9c3" stroke-width="1.5" opacity="0.75" stroke-linecap="round"/>
+
+              <!-- Head & Flowing Curved Trunk -->
+              <path d="M44 43 C44 35, 76 35, 76 43 C76 54, 71 61, 65 65 C62 67, 61 73, 66 77 C70 80, 76 78, 76 73 C76 70, 73 69, 71 71" fill="none" stroke="url(#goldSilk)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M44 43 C44 55, 50 62, 54 67 C57 71, 55 82, 65 84 C74 86, 82 80, 81 71" fill="none" stroke="url(#goldSilk)" stroke-width="3.3" stroke-linecap="round"/>
+
+              <!-- Sacred Tripundra Tilak -->
+              <path d="M54 43 Q60 45 66 43" fill="none" stroke="#fffbeb" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M55.5 46.5 Q60 48.2 64.5 46.5" fill="none" stroke="#fffbeb" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="60" cy="49.5" r="2.2" fill="#ef4444" stroke="#fef08a" stroke-width="0.9"/>
+
+              <!-- Gentle Eyes -->
+              <path d="M49 52 Q52 50 55 52" fill="none" stroke="#fffbeb" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M65 52 Q68 50 71 52" fill="none" stroke="#fffbeb" stroke-width="1.9" stroke-linecap="round"/>
+
+              <!-- Sacred Lotus Base -->
+              <path d="M35 93 Q48 85 60 93 Q72 85 85 93 Q72 100 60 96.5 Q48 100 35 93 Z" fill="url(#goldSilk)"/>
+              <path d="M46 95 Q60 89 74 95" fill="none" stroke="#fffbeb" stroke-width="1.3" opacity="0.85"/>
+            </svg>
+            <!-- Sacred Lit Brass Diya beneath Lord Ganesha -->
+            <span class="lit-diya lit-diya-altar" aria-hidden="true">
+              <span class="diya-aura"></span>
+              <svg viewBox="0 0 36 36" width="26" height="26" focusable="false">
+                <g class="diya-flame">
+                  <path d="M18 3 C22 9, 23 14.5, 18 19 C13 14.5, 14 9, 18 3 Z" fill="url(#flameOut)"/>
+                  <path d="M18 8.5 C20.2 12, 20.4 15.2, 18 17.8 C15.6 15.2, 15.8 12, 18 8.5 Z" fill="#fffbeb"/>
+                </g>
+                <path d="M6 21 C8 29, 28 29, 30 21 Q18 24.5 6 21 Z" fill="url(#brassBowl)" stroke="#fef08a" stroke-width="0.9"/>
+                <ellipse cx="18" cy="21.5" rx="11.5" ry="2.2" fill="#b45309"/>
+                <rect x="13" y="28" width="10" height="2.4" rx="1.2" fill="#f59e0b"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="hero-copy">
+            <h1 id="site-title" class="site-title">विनायक स्टोर</h1>
+            <div class="hero-bottom-line">
+              <p id="site-subtitle" class="site-subtitle">वस्त्र भण्डार • पसल हिसाब • Vinayak Store</p>
+              <div class="owner-plate" aria-label="प्रोप्राइटर (Proprietor)">
+                <span class="owner-star" aria-hidden="true">✦</span>
+                <span class="owner-label" data-i18n="ownerLabel">प्रोप्राइटर:</span>
+                <strong id="owner-names" class="owner-names">श्रीमान् राजेश एवं श्रीमती कमला</strong>
+                <span class="owner-star" aria-hidden="true">✦</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dhaka-strip" aria-hidden="true"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Prominent Full-Width Featured Live Looker Studio Dashboard Banner -->
+    <section class="looker-banner-wrap" aria-label="लाइभ ड्यासबोर्ड (Live Dashboard)">
+      <div id="looker-banner" class="looker-banner" role="region">
+        <div class="looker-banner-left">
+          <div class="looker-icon-badge" aria-hidden="true">📊</div>
+          <div class="looker-text">
+            <div class="looker-title-row">
+              <h2 class="looker-title" data-i18n="lookerTitle">
+                📊 लाइभ ड्यासबोर्ड र विश्लेषण (Live Dashboard &amp; Insights)
+              </h2>
+              <span id="looker-pending-badge" class="pending-pill">सेटअप बाँकी</span>
+            </div>
+            <p class="looker-subtitle" data-i18n="lookerSubtitle">
+              आजसम्मको बिक्री, नाफा, खर्च, ऋण र प्रगति हेर्नुहोस् (View till-today Sales, Profit, Expenses, Loan &amp; Progress)
+            </p>
+          </div>
+        </div>
+        <a id="looker-action-btn" class="looker-cta-btn" href="#looker-setup" data-i18n="lookerOpenBtn">
+          ड्यासबोर्ड खोल्नुहोस् (Open Live BI) ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Row 1: Top 3 Daily Priority Ledgers -->
+    <section class="ledger-group" aria-labelledby="daily-heading">
+      <div class="section-bar">
+        <h2 id="daily-heading" class="section-heading" data-i18n="dailyHeading">
+          🌟 दैनिक मुख्य खाता • Daily Essentials (१–३)
+        </h2>
+        <span class="shortcut-pill" data-i18n="shortcutHint">⌨ Keys 1–7</span>
+      </div>
+      <div id="daily-ledger-grid" class="ledger-grid ledger-grid-daily" role="list">
+        <!-- Cards 1, 2, 3 rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- Row 2: 4 Balanced Summary, Bills & Capital Ledgers + Featured Card #8 -->
+    <section class="ledger-group" aria-labelledby="other-heading">
+      <div class="section-bar">
+        <h2 id="other-heading" class="section-heading" data-i18n="otherHeading">
+          🏛️ मासिक, लगानी, ऋण र वार्षिक मूल्याङ्कन • Summary, Capital &amp; Master (४–८)
+        </h2>
+      </div>
+      <div id="other-ledger-grid" class="ledger-grid ledger-grid-other" role="list">
+        <!-- Cards 4, 5, 6, 7 + Featured Full-Width Card #8 rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROYAL BI DASHBOARD, INSIGHTS, ANALYSIS & PARTNER PRESENTATION STUDIO
+         100% Privacy-First: Runs locally in browser memory (zero server upload)
+         =================================================================== -->
+    <section id="bi-studio" class="bi-studio" aria-labelledby="bi-heading">
+      <div class="bi-header-bar">
+        <div class="bi-title-group">
+          <span class="bi-eyebrow" data-i18n="biEyebrow">✨ स्मार्ट व्यापार विश्लेषण • Private Local BI</span>
+          <h2 id="bi-heading" class="section-heading" data-i18n="biHeading">
+            📊 BI ड्यासबोर्ड, विश्लेषण र साझेदार प्रस्तुति (BI Insights &amp; Presentation)
+          </h2>
+        </div>
+
+        <div class="bi-actions">
+          <label class="bi-btn bi-btn-upload" for="bi-csv-input">
+            <span aria-hidden="true">📂</span>
+            <span data-i18n="biUploadBtn">CSV / सिट डाटा लोड (Load CSV)</span>
+          </label>
+          <input id="bi-csv-input" type="file" accept=".csv,.tsv,.txt" hidden>
+
+          <button type="button" id="bi-demo-btn" class="bi-btn bi-btn-gold">
+            <span aria-hidden="true">✨</span>
+            <span data-i18n="biDemoBtn">नमूना डेमो हेर्नुहोस् (Sample Demo)</span>
+          </button>
+
+          <button type="button" id="bi-present-btn" class="bi-btn bi-btn-royal">
+            <span aria-hidden="true">📽️</span>
+            <span data-i18n="biPresentBtn">प्रस्तुति मोड (Present)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- View Mode Tabs: Dashboard | Smart Insights | Quick Paste -->
+      <div class="bi-tabs" role="tablist" aria-label="BI Views">
+        <button type="button" class="bi-tab is-active" role="tab" aria-selected="true" data-bi-tab="dashboard" data-i18n="biTabDash">
+          📈 BI ड्यासबोर्ड (Dashboard)
+        </button>
+        <button type="button" class="bi-tab" role="tab" aria-selected="false" data-bi-tab="insights" data-i18n="biTabInsights">
+          💡 स्मार्ट विश्लेषण (Smart Insights)
+        </button>
+        <button type="button" class="bi-tab" role="tab" aria-selected="false" data-bi-tab="import" data-i18n="biTabImport">
+          📋 सिटबाट पेस्ट गर्नुहोस् (Paste Data)
+        </button>
+      </div>
+
+      <!-- Privacy & Source Status Ribbon -->
+      <div id="bi-status-bar" class="bi-status-bar">
+        <span id="bi-status-badge" class="bi-status-badge">🔒 नमूना दृश्य (Sample Preview)</span>
+        <span id="bi-status-note" class="bi-status-note">
+          कुनै पनि निजी रकम वेबसाइटमा सेभ हुँदैन — तपाईंको ब्राउजरमै सुरक्षित विश्लेषण हुन्छ। (100% local in-browser; zero data leaves your device.)
+        </span>
+      </div>
+
+      <!-- TAB 1: Executive BI Dashboard -->
+      <div id="bi-panel-dashboard" class="bi-panel is-active" role="tabpanel">
+        <!-- 4 Executive KPI Cards -->
+        <div class="bi-kpi-grid" id="bi-kpi-grid">
+          <article class="bi-kpi-card kpi-sales">
+            <span class="kpi-label">कुल बिक्री (Total Sales)</span>
+            <strong class="kpi-value" id="kpi-sales-val">रू 0</strong>
+            <span class="kpi-sub" id="kpi-sales-sub">—</span>
+          </article>
+          <article class="bi-kpi-card kpi-profit">
+            <span class="kpi-label">कुल नाफा (Total Profit)</span>
+            <strong class="kpi-value" id="kpi-profit-val">रू 0</strong>
+            <span class="kpi-sub" id="kpi-profit-sub">—</span>
+          </article>
+          <article class="bi-kpi-card kpi-expense">
+            <span class="kpi-label">कुल खर्च (Total Expense)</span>
+            <strong class="kpi-value" id="kpi-expense-val">रू 0</strong>
+            <span class="kpi-sub" id="kpi-expense-sub">—</span>
+          </article>
+          <article class="bi-kpi-card kpi-net">
+            <span class="kpi-label">खुद बचत (Net Savings)</span>
+            <strong class="kpi-value" id="kpi-net-val">रू 0</strong>
+            <span class="kpi-sub" id="kpi-net-sub">—</span>
+          </article>
+        </div>
+
+        <!-- 2 Pure-SVG Interactive Charts -->
+        <div class="bi-charts-grid">
+          <div class="bi-chart-card">
+            <div class="bi-chart-head">
+              <h3 class="bi-chart-title">बिक्री, नाफा र खर्च प्रवृत्ति (Sales, Profit &amp; Expense Trend)</h3>
+              <div class="bi-legend">
+                <span class="leg-item"><i class="leg-dot dot-sale"></i>बिक्री</span>
+                <span class="leg-item"><i class="leg-dot dot-profit"></i>नाफा</span>
+                <span class="leg-item"><i class="leg-dot dot-expense"></i>खर्च</span>
+              </div>
+            </div>
+            <div id="bi-bar-chart" class="bi-svg-wrap" aria-label="Sales Profit Expense Bar Chart"></div>
+          </div>
+
+          <div class="bi-chart-card">
+            <div class="bi-chart-head">
+              <h3 class="bi-chart-title">आम्दानी विभाजन (Revenue Split &amp; Margin)</h3>
+            </div>
+            <div id="bi-donut-chart" class="bi-donut-wrap" aria-label="Revenue Split Donut Chart"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Smart Business Insights & Health Scorecard -->
+      <div id="bi-panel-insights" class="bi-panel" role="tabpanel" hidden>
+        <div class="bi-insights-grid" id="bi-insights-list">
+          <!-- Populated dynamically by bi-studio.js -->
+        </div>
+      </div>
+
+      <!-- TAB 3: Direct Paste from Google Sheets (Local-only) -->
+      <div id="bi-panel-import" class="bi-panel" role="tabpanel" hidden>
+        <div class="bi-import-box">
+          <p class="bi-import-help">
+            Google Sheet को <strong>बिक्री / नाफा</strong> वा <strong>आम्दानी / खर्च</strong> ट्याबबाट रोहरू कपी (<code>Ctrl+C</code>) गरेर तल पेस्ट गर्नुहोस् (Format: <code>मिति, बिक्री, नाफा, खर्च</code> — ट्याब वा कमा छुट्ट्याइएको):
+          </p>
+          <textarea id="bi-paste-area" class="bi-paste-area" rows="5" placeholder="2083/09/01, 42000, 11500, 3200&#10;2083/09/02, 51000, 14200, 2800&#10;2083/09/03, 38500, 10100, 4100"></textarea>
+          <div class="bi-import-actions">
+            <button type="button" id="bi-analyze-paste-btn" class="btn-primary">📊 विश्लेषण गर्नुहोस् (Analyze Now)</button>
+            <button type="button" id="bi-clear-btn" class="bi-btn bi-btn-upload">🗑️ सफा गर्नुहोस् (Clear)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sleek Collapsible Tips Drawer -->
+    <section class="tips-drawer" aria-label="मद्दत र टिप्स (Help & Tips)">
+      <details class="info-card">
+        <summary class="info-summary" data-i18n="tipsHeading">
+          ✨ छिटो टिप्स र १५ GB बचत (Quick Tips &amp; 15 GB Saver)
+        </summary>
+        <div class="tips-grid">
+          <div class="tip-chip">
+            <span class="tip-emoji" aria-hidden="true">📅</span>
+            <p data-i18n="tipMonth"><strong>अर्को महिना:</strong> मोबाइलमा Row 1 को <code>☐</code> टिक लगाउनुहोस् (कम्प्युटरमा <code>📅 नेपाली महिना</code> मेनु)।</p>
+          </div>
+          <div class="tip-chip">
+            <span class="tip-emoji" aria-hidden="true">📱</span>
+            <p data-i18n="tipApp"><strong>एप जस्तै:</strong> ब्राउजरबाट <em>Add to Home Screen</em> थिच्नुहोस्।</p>
+          </div>
+          <div class="tip-chip">
+            <span class="tip-emoji" aria-hidden="true">💾</span>
+            <p data-i18n="tipStorage"><strong>१५ GB बचत:</strong> सिटमा फोटो नहाल्नुहोस्; रकम <code>0-9</code> अङ्कमा लेख्नुहोस्।</p>
+          </div>
+          <div class="tip-chip">
+            <span class="tip-emoji" aria-hidden="true">🔒</span>
+            <p data-i18n="tipPrivacy"><strong>सुरक्षा:</strong> केवल <code>vinayakstore77@gmail.com</code> बाट सेयर गरिएको ५ Gmail मा मात्र खुल्छ।</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="dhaka-strip dhaka-strip-thin" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <p class="footer-owner" data-i18n="footerOwner">
+        <strong>विनायक स्टोर (Vinayak Store)</strong> • प्रोप्राइटर: <strong>श्रीमान् राजेश एवं श्रीमती कमला</strong> • सञ्चालक: <strong>राहुल एवं रेसब</strong>
+      </p>
+      <p class="privacy-note" data-i18n="privacyFooter">
+        🔒 सुरक्षित पहुँच: <code>vinayakstore77@gmail.com</code> बाट अनुमति दिइएको Gmail ले मात्र खोल्नुहोस् • नेपाल समय (NPT) २०८०–२०९५
+      </p>
+    </div>
+  </footer>
+
+  <!-- Native accessible modal for unconfigured sheet links -->
+  <dialog id="setup-modal" class="setup-modal" aria-labelledby="setup-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="setup-modal-title" class="modal-title">सेटअप बाँकी (Setup Pending)</h3>
+        <button type="button" id="modal-close-icon" class="modal-icon-btn" aria-label="बन्द गर्नुहोस् (Close)">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-ledger-name" class="modal-ledger-name"></p>
+        <p id="modal-message" class="modal-message"></p>
+        <div class="modal-steps">
+          <ol class="modal-step-list">
+            <li data-i18n="modalStep1"><code>SetupAll7Sheets.gs</code> स्क्रिप्ट <code>vinayakstore77@gmail.com</code> मा एक पटक चलाउनुहोस्।</li>
+            <li data-i18n="modalStep2"><code>config.js</code> मा ७ वटा Google Sheet URL पेस्ट गर्नुहोस्।</li>
+          </ol>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-ok-btn" class="btn-primary">बुझें (Got it)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Full-Screen Royal Partner Presentation Mode (<dialog>) -->
+  <dialog id="bi-presentation-modal" class="present-modal" aria-labelledby="present-slide-title">
+    <div class="present-shell">
+      <div class="present-topbar">
+        <div class="present-brand">
+          <span>🪔 विनायक स्टोर — साझेदार प्रस्तुति (Partner Presentation)</span>
+          <span id="present-counter" class="present-counter">१ / ४</span>
+        </div>
+        <div class="present-controls">
+          <button type="button" id="present-print-btn" class="present-btn">🖨️ Print / PDF</button>
+          <button type="button" id="present-close-btn" class="present-btn present-btn-close" aria-label="बन्द गर्नुहोस्">✕</button>
+        </div>
+      </div>
+
+      <div id="present-stage" class="present-stage">
+        <!-- Rendered dynamically by bi-studio.js -->
+      </div>
+
+      <div class="present-footer">
+        <button type="button" id="present-prev-btn" class="present-nav-btn">⬅ अघिल्लो (Prev)</button>
+        <div class="present-dots" id="present-dots" aria-hidden="true"></div>
+        <button type="button" id="present-next-btn" class="present-nav-btn present-nav-primary">अर्को (Next) ➡</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="bi-studio.js"></script>
+</body>
+</html>

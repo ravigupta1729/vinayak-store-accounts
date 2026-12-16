@@ -1,0 +1,25 @@
+{
+  "name": "विनायक स्टोर — पसल हिसाब किताब (Vinayak Store Accounts)",
+  "short_name": "विनायक हिसाब",
+  "description": "Bilingual (Nepali + English) Clothes Shop Accounting Portal for Vinayak Store",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fdf7ec",
+  "theme_color": "#7c1220",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='38' fill='%237c1220'/%3E%3Crect x='12' y='12' width='168' height='168' rx='30' fill='none' stroke='%23fbbf24' stroke-width='6'/%3E%3Ctext x='96' y='128' font-family='sans-serif' font-size='96' font-weight='700' fill='%23fde68a' text-anchor='middle'%3E%E0%A4%B5%E0%A4%BF%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%237c1220'/%3E%3Crect x='28' y='28' width='456' height='456' rx='76' fill='none' stroke='%23fbbf24' stroke-width='14'/%3E%3Ctext x='256' y='340' font-family='sans-serif' font-size='256' font-weight='700' fill='%23fde68a' text-anchor='middle'%3E%E0%A4%B5%E0%A4%BF%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
