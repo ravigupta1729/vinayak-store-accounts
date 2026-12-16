@@ -18,7 +18,7 @@ window.VINAYAK_CONFIG = {
   SANCHALAK_NAMES_EN: "Rahul Aewam Reshab",
   OWNER_EMAIL: "vinayakstore77@gmail.com",
   WEBSITE_URL: "https://ravigupta1729.github.io/vinayak-store-accounts/",
-  LOOKER_STUDIO_URL: "",
+  LOOKER_STUDIO_URL: "https://docs.google.com/spreadsheets/d/1Eyrxv5v_e1bnKujDVhuq1mfjLBdD8Cez_zVkkrx923E/edit",
   YEARLY_EVALUATION_URL: "https://docs.google.com/spreadsheets/d/1Eyrxv5v_e1bnKujDVhuq1mfjLBdD8Cez_zVkkrx923E/edit",
 
   // Ordered by daily retail priority:
