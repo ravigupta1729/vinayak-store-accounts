@@ -887,11 +887,12 @@
 
   // =========================================================================
   // 6. REALISTIC CURVY-PATH HAPPY MUSHAK ENGINE
-  //    - 40% 1 mouse | 28% 2 mice | 27% 3-4 mice | 5% 5-6 mice
-  //    - True Cubic Bezier curvy trajectories (smooth tangent steering)
-  //    - Slow / Moderate / Fast personalities + realistic mid-way sniff pauses
-  //    - First mouse starts eating immediately; latecomers join dynamically!
-  //    - Bite-by-bite shrinking Laddu + multiple Nepali blessings + random gap
+  //    - Min 0 or 1 mouse, Max 2 or 3 mice (never more than 3)
+  //    - Strict non-overlap: no new mouse can appear until every mouse on the
+  //      page has completely exited and been removed from the DOM
+  //    - ~50% of the time the page stays completely mouse-free (matched quiet
+  //      rest intervals + occasional 0-mouse calm cycles)
+  //    - True Cubic Bezier curvy trajectories, varied speeds & sniff pauses
   // =========================================================================
   function startMushakStoryEngine() {
     const stage = document.getElementById("mushak-stage");
@@ -1191,14 +1192,48 @@
       actor.rafId = window.requestAnimationFrame(step);
     }
 
-    function runSequence(existingActors, chainDepth) {
-      if (document.hidden) {
-        window.setTimeout(function () {
-          runSequence([], 0);
-        }, 2500);
+    let sequenceActive = false;
+
+    function scheduleNextCycle(quietDelayMs) {
+      const delay = Math.max(3000, Math.round(quietDelayMs));
+      window.setTimeout(function () {
+        runSequence();
+      }, delay);
+    }
+
+    function runSequence() {
+      // Strict guard: NEVER spawn any new mouse while any mouse is still on the page
+      if (sequenceActive || stage.querySelector(".mushak-actor")) {
+        scheduleNextCycle(3000);
         return;
       }
 
+      if (document.hidden) {
+        scheduleNextCycle(3500);
+        return;
+      }
+
+      // Roll mouse count: 0 (quiet cycle), 1, 2, or 3 max (never > 3)
+      // Combined with matched post-exit quiet rest, keeps ~50%+ of total time mouse-free
+      const roll = Math.random();
+      let count;
+      if (roll < 0.22) {
+        count = 0; // Calm no-mouse interval
+      } else if (roll < 0.64) {
+        count = 1;
+      } else if (roll < 0.88) {
+        count = 2;
+      } else {
+        count = 3;
+      }
+
+      if (count === 0) {
+        scheduleNextCycle(rand(6000, 11000));
+        return;
+      }
+
+      sequenceActive = true;
+      const visitStartTs = Date.now();
       const w = window.innerWidth || 1200;
       const h = window.innerHeight || 800;
 
@@ -1206,45 +1241,27 @@
       const treatY = Math.round(rand(Math.max(135, h * 0.2), h * 0.84));
       const treat = createTreat(treatX, treatY);
 
-      // Weighted mouse count:
-      // 40% -> 1 mouse | 28% -> 2 mice | 27% -> 3-4 mice | 5% -> 5-6 mice
-      let actors = existingActors && existingActors.length ? existingActors : [];
-      if (actors.length === 0) {
-        const roll = Math.random();
-        let count;
-        if (roll < 0.4) {
-          count = 1;
-        } else if (roll < 0.68) {
-          count = 2;
-        } else if (roll < 0.95) {
-          count = Math.random() < 0.5 ? 3 : 4;
-        } else {
-          count = Math.random() < 0.65 ? 5 : 6;
-        }
-        for (let i = 0; i < count; i++) {
-          const fromLeft = i % 2 === 0;
-          const edge = randomEdgePoint(w, h, fromLeft);
-          actors.push(createMushak(edge.x, edge.y));
-        }
-      } else if (actors.length < 4 && Math.random() < 0.35) {
-        const edge = randomEdgePoint(w, h);
+      const actors = [];
+      for (let i = 0; i < count; i++) {
+        const fromLeft = i % 2 === 0;
+        const edge = randomEdgePoint(w, h, fromLeft);
         actors.push(createMushak(edge.x, edge.y));
       }
 
-      const verticalOffsets = [0, 0, -14, 14, -26, 26];
+      const verticalOffsets = [0, 0, -14];
       actors.forEach(function (actor, idx) {
         actor.side = idx % 2 === 0 ? 1 : -1;
         actor.slotDy = verticalOffsets[idx % verticalOffsets.length];
         actor.arrived = false;
       });
 
-      // Shared live eating state: first mouse starts eating immediately, latecomers join in!
-      const totalBites = actors.length === 1 ? 5 : Math.min(9, 5 + actors.length);
+      // Shared live eating state: first mouse starts eating immediately, others join in!
+      const totalBites = actors.length === 1 ? 5 : Math.min(8, 4 + actors.length);
       let bitesLeft = totalBites;
       let treatScale = 1;
       let eatTimerId = null;
       let finished = false;
-      let arrivedCount = 0;
+      const launchTimerIds = [];
 
       function updateEatingPositions() {
         actors.forEach(function (actor) {
@@ -1255,6 +1272,14 @@
         });
       }
 
+      function onAllMiceCompletelyGone() {
+        sequenceActive = false;
+        const activeDurationMs = Math.max(4000, Date.now() - visitStartTs);
+        // Matched mouse-free quiet period (~1.0x to 1.25x of active visit) -> ~50%+ mouse-free
+        const quietRestMs = Math.round(activeDurationMs * rand(0.95, 1.25));
+        scheduleNextCycle(quietRestMs);
+      }
+
       function finishFeastAndBless() {
         if (finished) return;
         finished = true;
@@ -1262,6 +1287,11 @@
           window.clearInterval(eatTimerId);
           eatTimerId = null;
         }
+        // Cancel any not-yet-launched latecomers so they never appear after feast ends
+        launchTimerIds.forEach(function (tid) {
+          window.clearTimeout(tid);
+        });
+
         treat.style.transform = "scale(0) rotate(35deg)";
         treat.style.opacity = "0";
         window.setTimeout(function () {
@@ -1284,46 +1314,35 @@
           }, bIdx * 360);
         });
 
-        // After blessings, chain to another Laddu OR scurry away along curvy exit paths
+        // After blessings, every mouse on the page MUST exit completely before any new cycle starts
         window.setTimeout(function () {
-          const activeActors = actors.filter(function (a) {
-            return a.arrived;
-          });
-          // Cancel any stragglers that never made it
+          const onPageActors = [];
           actors.forEach(function (a) {
-            if (!a.arrived) {
+            if (a.arrived || a.launched) {
+              onPageActors.push(a);
+            } else {
               if (a.rafId) window.cancelAnimationFrame(a.rafId);
               a.el.remove();
             }
           });
 
-          const shouldChain = chainDepth < 2 && activeActors.length > 0 && Math.random() < 0.52;
-          if (shouldChain) {
-            runSequence(activeActors, chainDepth + 1);
-          } else {
-            let maxExitDone = 0;
-            activeActors.forEach(function (actor) {
-              const exit = randomEdgePoint(w, h);
-              animateCurvyPath(actor, exit.x, exit.y, { exit: true, targetOpacity: actor.opacity }, function () {
-                actor.el.remove();
-              });
-              maxExitDone = 2200;
-            });
-
-            // Weighted random pause: 15% immediate (0-0.5s) | 65% 2-6s | 20% 5-10s
-            const gapRoll = Math.random();
-            const nextDelayMs =
-              gapRoll < 0.15
-                ? Math.round(rand(0, 500))
-                : gapRoll < 0.8
-                  ? Math.round(rand(2000, 6000))
-                  : Math.round(rand(5000, 10000));
-
-            window.setTimeout(function () {
-              runSequence([], 0);
-            }, maxExitDone + nextDelayMs);
+          if (onPageActors.length === 0) {
+            onAllMiceCompletelyGone();
+            return;
           }
-        }, blessingCount * 360 + 1150);
+
+          let remainingToExit = onPageActors.length;
+          onPageActors.forEach(function (actor) {
+            const exit = randomEdgePoint(w, h);
+            animateCurvyPath(actor, exit.x, exit.y, { exit: true, targetOpacity: actor.opacity }, function () {
+              actor.el.remove();
+              remainingToExit -= 1;
+              if (remainingToExit <= 0) {
+                onAllMiceCompletelyGone();
+              }
+            });
+          });
+        }, blessingCount * 360 + 1100);
       }
 
       function startEatingLoopIfNeeded() {
@@ -1348,18 +1367,19 @@
         }, 420);
       }
 
-      // Launch mice with realistic staggered departure delays (Mouse 1 starts immediately, others arrive late!)
+      // Launch mice with realistic staggered departure delays (Mouse 1 starts immediately)
       actors.forEach(function (actor, idx) {
-        const launchDelayMs = idx === 0 ? 0 : Math.round(rand(450, 2600));
-        window.setTimeout(function () {
+        actor.launched = false;
+        const launchDelayMs = idx === 0 ? 0 : Math.round(rand(450, 2200));
+        const tid = window.setTimeout(function () {
           if (finished) {
             actor.el.remove();
             return;
           }
+          actor.launched = true;
           const initialPos = getEatingPosition(actor, treatX, treatY, Math.max(0.25, treatScale));
           animateCurvyPath(actor, initialPos.x, initialPos.y, { exit: false }, function () {
             actor.arrived = true;
-            arrivedCount += 1;
             if (finished) {
               actor.el.className = "mushak-actor is-blessing";
               return;
@@ -1370,12 +1390,14 @@
             startEatingLoopIfNeeded();
           });
         }, launchDelayMs);
+        launchTimerIds.push(tid);
       });
     }
 
+    // 50% chance to start calm (mouse-free) on initial page load, 50% chance to greet soon
     window.setTimeout(function () {
-      runSequence([], 0);
-    }, 650);
+      runSequence();
+    }, Math.random() < 0.5 ? Math.round(rand(1200, 2400)) : Math.round(rand(5500, 9500)));
   }
 
   if (document.readyState === "loading") {
